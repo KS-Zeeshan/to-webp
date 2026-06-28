@@ -18,7 +18,7 @@ export async function POST(req: NextRequest) {
       .toBuffer();
 
     // Return the webp buffer
-    return new NextResponse(webpBuffer, {
+    return new NextResponse(new Uint8Array(webpBuffer), {
       status: 200,
       headers: {
         "Content-Type": "image/webp",
